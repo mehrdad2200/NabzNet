@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=7.4
+pyflakes>=3.0
+# only for tools/make_screenshots.py (regenerates docs/screenshots)
+playwright>=1.40
+pillow>=10.0

@@ -1,0 +1,36 @@
+/* NabzNet dashboard — 10 display themes. Each sets the CSS variables used by base.css. */
+body[data-theme="aurora"] { --bg:#070b16; --bgimg:radial-gradient(900px 520px at 8% -8%,rgba(94,234,212,.18),transparent),radial-gradient(800px 520px at 100% 0,rgba(167,139,250,.2),transparent),radial-gradient(700px 600px at 50% 118%,rgba(56,189,248,.13),transparent); --hdr:rgba(9,13,28,.72); --card:rgba(255,255,255,.065); --line:rgba(255,255,255,.12); --tx:#eef1fb; --mu:#94a3c4; --a1:#5eead4; --a2:#a78bfa; --ok:#34d399; --wa:#fbbf24; --er:#fb7185; --track:rgba(255,255,255,.1); --r:20px; --drawer:#0e1427; --onacc:#06121a; }
+body[data-theme="cockpit"] { --bg:#0a0c0f; --bgimg:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px); --hdr:rgba(10,12,15,.92); --card:#11151a; --line:#28313b; --tx:#e8edf2; --mu:#7e8b99; --a1:#ff9f1c; --a2:#00e5ff; --ok:#27e0a0; --wa:#ffc53d; --er:#ff4d5e; --track:#1e252d; --r:5px; --numfont:var(--mono); --drawer:#0d1014; --onacc:#120a00; --blur:0px; }
+body[data-theme="cockpit"] .card { border-inline-start:3px solid var(--a1); }
+body[data-theme="cockpit"] .ch h3 { letter-spacing:1.6px; }
+body[data-theme="neon"] { --bg:#05020d; --bgimg:linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.05) 1px,transparent 1px); --hdr:rgba(5,2,13,.9); --card:rgba(12,6,34,.72); --line:rgba(0,240,255,.35); --tx:#f1f4ff; --mu:#8f87c9; --a1:#00f0ff; --a2:#ff2bd6; --ok:#39ff88; --wa:#ffe14d; --er:#ff3d6e; --track:rgba(255,255,255,.09); --r:14px; --shadow:0 0 16px rgba(0,240,255,.22),inset 0 0 18px rgba(255,43,214,.07); --drawer:#0a0420; --onacc:#02030a; }
+body[data-theme="neon"] #bg { background-size:38px 38px; }
+body[data-theme="neon"] .num { text-shadow:0 0 12px currentColor; }
+body[data-theme="mono"] { --bg:#000; --bgimg:none; --hdr:rgba(0,0,0,.9); --card:transparent; --line:#262626; --tx:#fff; --mu:#8a8a8a; --a1:#fff; --a2:#9a9a9a; --ok:#e5e5e5; --wa:#bdbdbd; --er:#fff; --track:#1f1f1f; --r:0px; --drawer:#000; --onacc:#000; --blur:0px; }
+body[data-theme="mono"] .card { border:0; border-top:1px solid var(--line); padding:12px 4px; }
+body[data-theme="mono"] .num { font-weight:300; letter-spacing:-1px; }
+body[data-theme="mono"] .btn.p { background:#fff; }
+body[data-theme="rgb"] { --bg:#08080d; --bgimg:radial-gradient(700px 400px at 50% -10%,rgba(123,47,247,.18),transparent); --hdr:rgba(8,8,13,.88); --card:rgba(18,18,28,.92); --line:rgba(255,255,255,.09); --tx:#f4f4ff; --mu:#9b9bb8; --a1:#39ffb0; --a2:#ff3d9a; --ok:#39ff14; --wa:#ffd23f; --er:#ff3860; --track:rgba(255,255,255,.08); --r:10px; --drawer:#0c0c14; --onacc:#04100a; }
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+  body[data-theme="rgb"] .card { border-color:transparent; }
+  body[data-theme="rgb"] .card::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; background:linear-gradient(120deg,#ff0080,#ff8c00,#40e0d0,#7b2ff7,#ff0080); background-size:300% 300%; animation:rgbmove 7s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+}
+@keyframes rgbmove { 0% { background-position:0% 50%; } 100% { background-position:300% 50%; } }
+body.lite[data-theme="rgb"] .card::before { animation:none; }
+body[data-theme="terminal"] { --bg:#000a03; --bgimg:none; --hdr:rgba(0,10,3,.95); --card:rgba(0,26,8,.55); --line:rgba(51,255,102,.32); --tx:#33ff66; --mu:#1fa845; --a1:#33ff66; --a2:#ffe66d; --ok:#33ff66; --wa:#ffe66d; --er:#ff5555; --track:rgba(51,255,102,.12); --r:2px; --font:var(--mono); --numfont:var(--mono); --drawer:#00140a; --onacc:#001a06; --blur:0px; }
+body[data-theme="terminal"] .card { border-style:dashed; }
+body[data-theme="terminal"] .num, body[data-theme="terminal"] .logo { text-shadow:0 0 8px rgba(51,255,102,.55); }
+body[data-theme="terminal"] .bar > i, body[data-theme="terminal"] .cores i { border-radius:0; }
+body[data-theme="paper"] { --bg:#efeae0; --bgimg:none; --hdr:rgba(239,234,224,.92); --card:#fffdf8; --line:#d8d0be; --tx:#1c1b18; --mu:#6d6757; --a1:#0b6e4f; --a2:#c2410c; --ok:#15803d; --wa:#b45309; --er:#b91c1c; --track:#e8e1d0; --r:14px; --shadow:0 2px 10px rgba(60,50,20,.08); --numfont:Georgia,"Times New Roman",serif; --drawer:#f7f3ea; --onacc:#fff; --blur:0px; }
+body[data-theme="paper"] .dot { box-shadow:none; }
+body[data-theme="sunset"] { --bg:#1a0b2e; --bgimg:radial-gradient(900px 600px at 15% 0,rgba(255,122,89,.3),transparent),radial-gradient(800px 560px at 95% 10%,rgba(255,209,102,.18),transparent),linear-gradient(180deg,#2a0e3d,#1a0b2e 60%,#2c0f2a); --hdr:rgba(26,11,46,.75); --card:rgba(255,255,255,.08); --line:rgba(255,200,160,.2); --tx:#fff1e6; --mu:#d3a9b4; --a1:#ff7a59; --a2:#ffd166; --ok:#7ee081; --wa:#ffd166; --er:#ff5d73; --track:rgba(255,255,255,.12); --r:22px; --drawer:#25103a; --onacc:#2a0e0a; }
+body[data-theme="ocean"] { --bg:#03111f; --bgimg:radial-gradient(1000px 500px at 50% 120%,rgba(34,211,238,.22),transparent),radial-gradient(700px 400px at 0 0,rgba(56,189,248,.14),transparent),linear-gradient(180deg,#041a2e,#03111f); --hdr:rgba(3,17,31,.78); --card:rgba(14,70,110,.28); --line:rgba(120,210,255,.2); --tx:#e8f6ff; --mu:#8db6cf; --a1:#22d3ee; --a2:#60a5fa; --ok:#2dd4bf; --wa:#fcd34d; --er:#fb7185; --track:rgba(255,255,255,.1); --r:18px; --drawer:#061f35; --onacc:#022; }
+body[data-theme="lcd"] { --bg:#120a00; --bgimg:none; --hdr:rgba(18,10,0,.95); --card:rgba(40,22,0,.6); --line:rgba(255,176,0,.3); --tx:#ffb000; --mu:#a06a00; --a1:#ffb000; --a2:#ff6a00; --ok:#ffb000; --wa:#ff8c00; --er:#ff3b1f; --track:rgba(255,176,0,.14); --r:6px; --font:var(--mono); --numfont:var(--mono); --drawer:#1a0e00; --onacc:#120a00; --blur:0px; }
+body[data-theme="lcd"]::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:90; background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 3px); }
+body[data-theme="lcd"] .num, body[data-theme="lcd"] .logo { text-shadow:0 0 9px rgba(255,176,0,.6); }
+body[data-theme="lcd"] .ch h3 { letter-spacing:2px; }
+/* weak devices / no blur support */
+body.lite .card, body.lite #hdr, body.lite nav#nav, body.lite .kbar { -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body[data-theme="aurora"] { --card:rgba(24,30,52,.9); } body[data-theme="sunset"] { --card:rgba(60,28,64,.9); } body[data-theme="ocean"] { --card:rgba(8,48,80,.92); }
+}
